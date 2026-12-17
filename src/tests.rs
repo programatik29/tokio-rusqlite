@@ -57,7 +57,7 @@ async fn call_failure_test() -> Result<()> {
             e == rusqlite::Error::SqlInputError {
                 error: ffi::Error {
                     code: ErrorCode::Unknown,
-                    extended_code: 1,
+                    extended_code: std::num::NonZero::new(1).unwrap(),
                 },
                 msg: "near \"Invalid\": syntax error".to_string(),
                 sql: "Invalid sql".to_string(),
@@ -147,7 +147,7 @@ async fn close_failure_test() -> Result<()> {
             e == rusqlite::Error::SqliteFailure(
                 ffi::Error {
                     code: ErrorCode::DatabaseBusy,
-                    extended_code: 5,
+                    extended_code: std::num::NonZero::new(5).unwrap(),
                 },
                 Some(
                     "unable to close due to unfinalized statements or unfinished backups"

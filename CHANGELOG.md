@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog], and this project adheres to
 
 # Unreleased
 
+# 0.11.0 (17 Dec 2026)
+- **updated**: [rusqlite] version to `0.44.0` (bundled SQLite `3.55.0`).
+- **breaking**: [rusqlite] is re-exported, so its API changes apply here.
+  The `vtab` lifetime is removed and `VTab` must be `Send` (`vtab` feature),
+  and `ffi::Error::extended_code` is now `NonZero<i32>`.
+
 # 0.10.0 (20 Nov 2026)
 - **updated**: [rusqlite] version to `0.43.0` (bundled SQLite `3.54.1`).
 - **breaking**: [rusqlite] is re-exported, so its API changes apply here.
